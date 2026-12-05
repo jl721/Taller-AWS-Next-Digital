@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tienda Online AWS</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #f9f9f9; }
+    h1 { color: #232f3e; }
+    form, table { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 100%; margin-bottom: 20px; }
+    input, select, button { width: 100%; padding: 8px; margin: 8px 0; box-sizing: border-box; }
+    button { background: #ff9900; border: none; font-weight: bold; cursor: pointer; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+
+  <h1>Mi Tienda Online</h1>
+
+  <form id="pedidoForm">
+    <h3>Crear pedido</h3>
+    <input type="text" id="cliente" placeholder="Tu nombre" required>
+    <select id="producto">
+      <option value="Camiseta AWS">Camiseta AWS - 20€</option>
+      <option value="Taza Serverless">Taza Serverless - 12€</option>
+      <option value="Sudadera Cloud">Sudadera Cloud - 35€</option>
+    </select>
+    <input type="number" id="cantidad" value="1" min="1" required>
+    <button type="submit">Hacer pedido</button>
+  </form>
+
+  <h3>Estado de los pedidos</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Producto</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody id="listaPedidos"></tbody>
+  </table>
+
+  <script>
+    const pedidos = [
+      { id: 101, cliente: "Ana", producto: "Camiseta AWS (x1)", estado: "Enviado" },
+      { id: 102, cliente: "Luis", producto: "Taza Serverless (x2)", estado: "En preparación" }
+    ];
+
+    function mostrarPedidos() {
+      const tbody = document.getElementById("listaPedidos");
+      tbody.innerHTML = pedidos.map(p => `
+        <tr>
+          <td>#${p.id}</td>
+          <td>${p.cliente}</td>
+          <td>${p.producto}</td>
+          <td><strong>${p.estado}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("pedidoForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const cliente = document.getElementById("cliente").value;
+      const producto = document.getElementById("producto").value;
+      const cantidad = document.getElementById("cantidad").value;
+
+      pedidos.push({
+        id: 101 + pedidos.length,
+        cliente: cliente,
+        producto: `${producto} (x${cantidad})`,
+        estado: "Pendiente"
+      });
+
+      mostrarPedidos();
+      this.reset();
+    });
+
+    mostrarPedidos();
+  </script>
+
+</body>
+</html>
